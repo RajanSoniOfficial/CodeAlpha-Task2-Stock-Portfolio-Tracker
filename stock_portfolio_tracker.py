@@ -1,0 +1,64 @@
+# Stock Portfolio Tracker
+
+# Hardcoded stock prices
+stock_prices = {
+    "AAPL": 180,
+    "TSLA": 250,
+    "GOOGL": 140,
+    "MSFT": 320,
+    "AMZN": 150
+}
+
+portfolio = {}
+total_investment = 0
+
+print("📈 Welcome to Stock Portfolio Tracker")
+print("Available Stocks:", ", ".join(stock_prices.keys()))
+print("Type 'done' to finish\n")
+
+# Taking user input
+while True:
+    stock = input("Enter stock name: ").upper()
+    
+    if stock == "DONE":
+        break
+    
+    if stock in stock_prices:
+        try:
+            quantity = int(input("Enter quantity: "))
+            portfolio[stock] = quantity
+        except ValueError:
+            print("Invalid quantity! Please enter a number.")
+    else:
+        print("Stock not available in list.")
+
+# Calculating total investment
+print("\n----- Portfolio Summary -----")
+
+for stock, quantity in portfolio.items():
+    price = stock_prices[stock]
+    investment = price * quantity
+    total_investment += investment
+    print(f"{stock} - {quantity} shares × ${price} = ${investment}")
+
+print(f"\n💰 Total Investment Value: ${total_investment}")
+
+# Save to TXT file
+with open("portfolio_summary.txt", "w") as file:
+    file.write("Stock Portfolio Summary\n")
+    for stock, quantity in portfolio.items():
+        price = stock_prices[stock]
+        investment = price * quantity
+        file.write(f"{stock},{quantity},{price},{investment}\n")
+    file.write(f"\nTotal Investment: ${total_investment}")
+
+# Save to CSV file
+with open("portfolio_summary.csv", "w") as file:
+    file.write("Stock,Quantity,Price,Investment\n")
+    for stock, quantity in portfolio.items():
+        price = stock_prices[stock]
+        investment = price * quantity
+        file.write(f"{stock},{quantity},{price},{investment}\n")
+    file.write(f",,,{total_investment}")
+
+print("\n✅ Portfolio saved to portfolio_summary.txt and portfolio_summary.csv")
